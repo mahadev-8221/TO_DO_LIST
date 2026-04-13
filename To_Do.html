@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>to-do-list</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+        }
+        h1 {
+            color: #333;
+        }
+        input {
+            padding: 10px;
+            width: 200px;
+            margin-right: 10px;
+        }
+        button {
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+        ul {
+            list-style-type: none;
+            padding: 10px;
+        }
+        li {
+            background-color: #fff;
+            margin-left: 10px;
+
+            padding-left: 100px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .completed {
+            text-decoration: line-through;
+            color: gray;
+        }
+    </style>   
+</head>
+<body>
+    <center><h1>To-Do List</h1>
+    <div>
+        <input type="text" id="input" placeholder="Enter a task">
+        <button id="add">Add</button>
+        <ul id="tasks"></ul>
+      
+
+    </div></center>
+
+    <script>
+        const addBtn = document.getElementById("add");
+const input = document.getElementById("input");
+const taskList = document.getElementById("tasks");
+
+// Add Task
+function addTask() {
+    const taskText = input.value.trim();
+
+    // ❌ Empty check
+    if (taskText === "") {
+        alert("Please enter a task!");
+        return;
+    }
+
+    // ❌ Duplicate check
+    const items = taskList.getElementsByTagName("li");
+    for (let i = 0; i < items.length; i++) {
+        if (items[i].firstChild.textContent === taskText) {
+            alert("Task already exists!");
+            return;
+        }
+    }
+
+    // ✅ Create list item
+    const li = document.createElement("li");
+
+    // Task text
+    const span = document.createElement("span");
+    span.textContent = taskText;
+
+    // ✔ Mark complete
+    span.addEventListener("click", function () {
+        span.classList.toggle("completed");
+    });
+
+    // ❌ Delete button
+    const delBtn = document.createElement("button");
+    delBtn.textContent = "❌";
+
+    delBtn.addEventListener("click", function () {
+        taskList.removeChild(li);
+    });
+
+    // Append elements
+    li.appendChild(span);
+    li.appendChild(delBtn);
+    taskList.appendChild(li);
+
+    // Clear input
+    input.value = "";
+}
+
+// Click event
+addBtn.addEventListener("click", addTask);
+
+// Enter key support
+input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+        addTask();
+    }
+});
+    
+    </script>
+</body>
+</html>
